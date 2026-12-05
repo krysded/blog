@@ -6,6 +6,14 @@
 <p class="meta">{{ .Date.Format "2006-01-02" }} · {{ .ReadingTime }} min čtení{{ range .Params.tags }} · <a href="{{ (site.GetPage (printf "/tags/%s" (urlize .))).RelPermalink }}">#{{ . }}</a>{{ end }}</p>
 {{- end }}
 {{ .Content }}
+{{- if eq .Section "posts" }}
+<section class="cm" id="komentare" data-post="{{ .RelPermalink }}">
+<h2>komentáře</h2>
+<div class="cm-list"><p class="meta">načítám…</p></div>
+<noscript><p class="meta">Komentáře potřebují JavaScript.</p></noscript>
+</section>
+<script src="/comments.js" defer></script>
+{{- end }}
 <p class="meta end"><a href="{{ if eq .Section "posts" }}/{{ else }}{{ .Parent.RelPermalink }}{{ end }}">← zpět</a></p>
 </article>
 {{ end }}

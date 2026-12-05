@@ -1,8 +1,18 @@
 {
   "name": "blog",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-24",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // only the comments API runs code; every other request is served as a static file
+    "run_worker_first": ["/api/*"]
+  },
+  // Comments database. No database_id: Wrangler creates "blog-comments" on the first deploy
+  // and keeps it linked afterwards. The table is created by the Worker itself on first use.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "blog-comments" }
+  ],
+  "observability": { "enabled": true }
 }

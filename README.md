@@ -12,7 +12,8 @@ write Markdown, push to `main`.
 ## Cloudflare settings
 
 - Build command: `hugo --gc --minify`
-- Deploy command: `npx wrangler deploy` (reads `wrangler.jsonc`, uploads `public/`)
+- Deploy command: `npx wrangler deploy` (reads `wrangler.jsonc`, uploads `public/` and the comments Worker)
+- Secret `ADMIN_TOKEN` (Worker → Settings → Variables and Secrets) – password for the moderation page
 
 ## Layout
 
@@ -24,3 +25,15 @@ SEO tags (description, canonical, Open Graph, Twitter card, JSON-LD) come from `
 - Tags: add `tags: ["linux"]` to a post's front matter.
 - Projects: add a `[[project]]` entry to `data/projects.toml` (shows on /projekty/ and in search).
 - About page: `content/o-mne.md`.
+
+## Comments
+
+Posts have a comment section under the article (`static/comments.js`), backed by a small Worker
+(`src/worker.js`) and a D1 database `blog-comments`. Only `/api/*` runs the Worker; all other requests are static files.
+
+- The database is created by Wrangler on the first deploy; the Worker creates its table on first use.
+- New comments wait for approval. Moderate at **/moderace/** (log in with `ADMIN_TOKEN`).
+  While logged in (same browser tab), your own comments are published immediately and marked `[autor]`.
+- Spam protection: hidden honeypot field, 3 s minimum on the page, max 5 comments per 10 minutes per visitor.
+  The visitor's IP is stored only as a hash that changes daily. Plain text only, no links rendered.
+- Local test: `hugo --gc --minify`, put `ADMIN_TOKEN=...` into `.dev.vars`, run `npx wrangler dev`.

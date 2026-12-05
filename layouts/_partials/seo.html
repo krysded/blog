@@ -11,7 +11,7 @@
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
 <link rel="canonical" href="{{ .Permalink }}">
-{{- if or .Draft (in (slice "taxonomy" "term") .Kind) }}
+{{- if or .Draft .Params.noindex (in (slice "taxonomy" "term") .Kind) }}
 <meta name="robots" content="noindex, follow">
 {{- end }}
 <meta property="og:site_name" content="{{ site.Title }}">

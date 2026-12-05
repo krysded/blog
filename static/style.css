@@ -95,3 +95,30 @@ a { color: inherit; }
 .chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .nt { color: var(--link); }
 .chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sd { color: var(--acc); }
 .chroma .m, .chroma .mi, .chroma .mf { color: var(--link); }
+
+/* comments */
+.cm { margin-top: 2.5rem; border-top: 1px dashed var(--line); }
+.cm-c { margin: 1rem 0; padding-left: .75rem; border-left: 2px solid var(--line); }
+.cm-c.cm-au { border-left-color: var(--acc); }
+.cm-h { margin: 0; }
+.cm-h b { font-weight: normal; color: var(--acc); }
+.cm-h a { text-decoration: none; font-size: .85rem; }
+.cm-tag { color: var(--dim); }
+.cm-b { margin: .2rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cm-f { margin-top: 1.5rem; display: grid; gap: .6rem; }
+.cm-f label { display: grid; gap: .15rem; color: var(--dim); }
+.cm-f input, .cm-f textarea, .mod input { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: .35rem .5rem; width: 100%; }
+.cm-f input:focus, .cm-f textarea:focus, .mod input:focus { outline: 0; border-color: var(--fg); }
+.cm-f textarea { resize: vertical; }
+.cm-hp { position: absolute; left: -9999px; }
+.cm-f[hidden] { display: none; }
+.cm-row { margin: 0; }
+.cm-f button, .mod button { font: inherit; color: var(--acc); background: none; border: 0; padding: 0; cursor: pointer; }
+.cm-f button:hover, .mod button:hover { text-decoration: underline; }
+.cm-f button:disabled { color: var(--dim); }
+.cm-note { margin: 0; font-size: .85rem; }
+
+/* moderation page */
+.mod .cm-c.wait { border-left-color: var(--link); }
+.mod .acts { margin: .3rem 0 0; display: flex; gap: 1rem; }
+.mod .acts .del { color: var(--dim); }

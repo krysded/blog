@@ -1,0 +1,13 @@
+{{ define "pane" }}moderace{{ end }}
+{{ define "main" }}
+<div class="art mod">
+<h1>moderace komentářů</h1>
+<form class="cm-f mod-login">
+<label>admin token <input type="password" name="token" autocomplete="current-password" required></label>
+<p class="cm-row"><button type="submit">[ přihlásit ]</button> <span class="cm-msg meta"></span></p>
+</form>
+<div class="mod-list"></div>
+<noscript><p class="meta">Moderace potřebuje JavaScript.</p></noscript>
+</div>
+<script src="/moderace.js" defer></script>
+{{ end }}
