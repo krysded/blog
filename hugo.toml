@@ -6,12 +6,20 @@ enableRobotsTXT = true
 [params]
   twitter = "VratislavSvejda"
   host = "vratislav.svejdovi.org"
+  author = "Vratislav Švejda"
+  description = "Blog Vratislava Švejdy o testování, Linuxu, homelabu a malých nástrojích."
 
 [permalinks]
-  posts = "/:year/:slug/"
+  posts = "/:year/:contentbasename/"
 
 [taxonomies]
   tag = "tags"
 
 [outputs]
   home = ["html", "rss", "json"]
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.renderer]
+  unsafe = false

@@ -89,3 +89,9 @@ a { color: inherit; }
 }
 @media (hover: none) { .st .hint, .st .pos { display: none; } .st { justify-content: flex-end; } }
 .st.searching .hint { display: none; }
+
+/* code highlighting: a few muted colours, TUI style */
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .ch { color: var(--dim); font-style: italic; }
+.chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .nt { color: var(--link); }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sd { color: var(--acc); }
+.chroma .m, .chroma .mi, .chroma .mf { color: var(--link); }
